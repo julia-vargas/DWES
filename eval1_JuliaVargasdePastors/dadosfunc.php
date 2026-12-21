@@ -15,7 +15,7 @@ function validar() {
     }
     elseif (!ctype_digit($_POST['numdados']) || $_POST['numdados'] < 2 || $_POST['numdados'] > 10) //Si dados NO es un número, es menor de dos o es mayor de 10
     {
-        throw new Exception("El numero de dados debe estar entre 1 y 10"); //Lanza otra excepción
+        throw new Exception("El numero de dados debe estar entre 2 y 10, y ser un número"); //Lanza otra excepción
     }
     
 }

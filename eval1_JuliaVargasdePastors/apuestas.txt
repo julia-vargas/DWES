@@ -1,5 +1,5 @@
-Copernico#19#5#5#3#6
-BANCA#17#3#5#3#6
-Isaac Newton#15#6#4#1#4
-Miguel Angel#15#6#2#1#6
-Leonardo da Vinci#9#2#2#1#4
+Miguel Angel#18#3#4#6#5
+Leonardo da Vinci#17#1#6#4#6
+Copernico#11#3#3#2#3
+BANCA#10#5#2#2#1
+Isaac Newton#9#3#1#3#2
