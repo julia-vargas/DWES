@@ -4,12 +4,12 @@
 function validar() {
     for ($i = 1; $i <= 4; $i++) //un for para mirar jugador por jugador
         {
-        if (empty($_POST["jugador$i"])) //Si está vacío el campo de jugadorX
+        if (empty($_POST["jug$i"])) //Si está vacío el campo de jugadorX
         {
             throw new Exception("Falta el jugador $i"); //Manda una excepción quejándose
         }
     }
-    if (!ctype_digit($_POST['dados']) || $_POST['dados'] < 2 || $_POST['dados'] > 10) //Si dados NO es un número, es menor de dos o es mayor de 10
+    if (!ctype_digit($_POST['numdados']) || $_POST['numdados'] < 2 || $_POST['numdados'] > 10) //Si dados NO es un número, es menor de dos o es mayor de 10
     {
         throw new Exception("El numero de dados debe estar entre 1 y 10"); //Lanza otra excepción
     }
