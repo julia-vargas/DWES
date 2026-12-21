@@ -9,10 +9,15 @@ function validar() {
             throw new Exception("Falta el jugador $i"); //Manda una excepción quejándose
         }
     }
-    if (!ctype_digit($_POST['numdados']) || $_POST['numdados'] < 2 || $_POST['numdados'] > 10) //Si dados NO es un número, es menor de dos o es mayor de 10
+    if (empty($_POST["numdados"])) //Añadimos también que salte excepción si numero dados está vacío, ya que haciendo pruebas no sale nada
+    {
+        throw new Exception("Falta el número de dados"); 
+    }
+    elseif (!ctype_digit($_POST['numdados']) || $_POST['numdados'] < 2 || $_POST['numdados'] > 10) //Si dados NO es un número, es menor de dos o es mayor de 10
     {
         throw new Exception("El numero de dados debe estar entre 1 y 10"); //Lanza otra excepción
     }
+    
 }
 
 // Devuelve un array con el resultado de cada dado
