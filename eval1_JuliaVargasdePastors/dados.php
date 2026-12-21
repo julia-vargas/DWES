@@ -31,7 +31,7 @@ $puntos[4] = puntuarBanca($tiradas[4]); //Usa su propia función
 
 
 // Una vez calculados los puntos, sacamos el/los ganadores
-$ganadores = array_keys($puntos, max($puntos)); //Dentro de los puntos, del máximo, MIRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR LUEGO**** A VER SI VA
+$ganadores = array_keys($puntos, max($puntos)); //Dentro de los puntos, del máximo, me quedo con
 
 // Fichero ordenado de mayor a menor
 $orden = $puntos; //Clono el array en $orden
@@ -42,34 +42,52 @@ foreach ($orden as $i => $p) //por cada posición, miro sus puntos
     $texto .= $nombres[$i] . '#' . $p . '#' . implode('#', $tiradas[$i]) . "\n"; //Con implode meto # entre los valores
 }
 file_put_contents('apuestas.txt', $texto); //Metemos el parrafito entero
+//NO HAGO APPEND porque en el enunciado no se acumulan los datos de una partida a otra
 
 ?>
 
+<!--Ahora el html que generará el programa con la visualización de las tiradas -->
+
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Resultado Juego Dados</title>
-</head>
-<body>
-    <h3>RESULTADO JUEGO DADOS</h3>
-    <p>Fecha: <?= date('d/m/Y H:i:s') ?></p>
-    <table border="1">
-        <?php for ($i = 0; $i < 4; $i++): ?>
-            <tr>
-                <td><?= $nombres[$i] ?></td>
-                <?php foreach ($tiradas[$i] as $dado): ?>
-                    <td><img src="images/<?= $dado ?>.PNG" width="40"></td>
-                <?php endforeach; ?>
-            </tr>
-        <?php endfor; ?>
-    </table>
-    <?php for ($i = 0; $i < 4; $i++): ?>
-        <p><?= $nombres[$i] ?> = <?= $puntos[$i] ?></p>
-    <?php endfor; ?>
-    <?php foreach ($ganadores as $i): ?>
-        <p><b>Ganador:</b> <?= $nombres[$i] ?></p>
-    <?php endforeach; ?>
-    <p><b>Total jugadores ganadores:</b> <?= count($ganadores) ?></p>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Resultado Juego Dados</title>
+    </head>
+
+    <body>
+        <h3>RESULTADO JUEGO DADOS</h3>
+        <table border="1" cellpadding="5" cellspacing="5">
+            <?php for ($i = 0; $i < 5; $i++): ?> <!--Recorremos todos los jugadores/banca-->
+                <tr>
+                    <td>
+                        <?= $nombres[$i] ?>
+                    </td> 
+                    <?php foreach ($tiradas[$i] as $dado): ?> 
+                        <td>
+                            <img src="images/<?= $dado ?>.PNG" width="40"> <!-- los nombres de los .png son solo el numero del dado -->
+                            <!-- Por cada fila encabezada con nombre, ponemos las imagenes de dados coirrespondientes al valor de la tirada -->
+                        </td> 
+                    <?php endforeach; ?>
+                </tr>
+            <?php endfor; ?> <!-- Debemos indicar cuándo acaba el for y foreach para que no salga un warning-->
+        </table>
+
+        <!--Mostramos los puntos totales-->
+        <p>
+            <?php for ($i = 0; $i < 5; $i++): ?>
+                <?= $nombres[$i] ?> = <?= $puntos[$i] ?><br>
+            <?php endfor; ?>
+        </p>
+
+        <!--Mostramos los ganadores y el total de ganadores-->
+        <p>
+            <?php foreach ($ganadores as $i):?>
+                <b>Ganador:</b> <?=$nombres[$i]?>
+            <?php endforeach; ?> <br>
+
+            <b>Total jugadores ganadores:</b> <?=count($ganadores)?>
+        </p>
+
+    </body>
 </html>
