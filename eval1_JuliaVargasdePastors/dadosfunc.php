@@ -2,8 +2,9 @@
 
 // Lanza una excepción si FALTA algún jugador o el num de dados NO es del 2 aL 10
 function validar() {
-    for ($i = 1; $i <= 4; $i++) {
-        if (empty($_POST["jugador$i"])) //Si está vacío el campo de jugador
+    for ($i = 1; $i <= 4; $i++) //un for para mirar jugador por jugador
+        {
+        if (empty($_POST["jugador$i"])) //Si está vacío el campo de jugadorX
         {
             throw new Exception("Falta el jugador $i"); //Manda una excepción quejándose
         }
@@ -23,6 +24,26 @@ function tirar($numDados)
         $tirada[] = rand(1, 6); //Con el random saco el valor del dado
     }
     return $tirada;
+}
+
+// Suma de los dados, y si todos se repiten, multiplica la suma por la cantidad de repeticiones
+function puntuarJugadores($tirada)
+{
+    if (count(array_unique($tirada)) == 1) //Si, al eliminar valores duplicados, solo nos queda 1, quiere decir que están todos repetidos
+    {
+        return array_sum($tirada)*count($tirada); //que devuelva la suma multiplicada por la cantidad de dados
+    }
+    return array_sum($tirada); //Si no, quiere decir que no hay repetidos, por lo que devolvemos la suma
+}
+
+// Suma de los dados, y si todos se repiten, devuelve 100 directamente
+function puntuarBanca($tirada)
+{
+    if (count(array_unique($tirada)) == 1)
+    {
+        return 100; //devuelve 100 directamente
+    }
+    return array_sum($tirada); 
 }
 
 ?>
