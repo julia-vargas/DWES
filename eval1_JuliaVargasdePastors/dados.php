@@ -3,6 +3,8 @@
 //Necesitaremos nuestras funciones para que el programa funciona correctamente
 require 'dadosfunc.php';
 
+//----------------- 0- VALIDACIÓN DE DATOS ------------------
+
 //LO PRIMERO VALIDAR LOS CAMPOS, QUE EL NUMERO DE DADOS VALGA, Y QUE ESTÉN LOS 4 JUGADORES
 try
 {
@@ -12,6 +14,9 @@ catch (Exception $e)
 {
     die($e->getMessage() . ' <a href="dados.html">Volver</a>'); //si ha lanzado alguna excepción, que nos salga el mensaje que escribimos
 }
+
+
+//----------- 1- GENERAR JUGADORES, DADOS Y PUNTUACIONES ------------
 
 //Una vez todo en orden, creamos las variables y metemos los datos
 $nombres = array();
@@ -24,14 +29,20 @@ for ($i = 0; $i < 4; $i++) //Con un for hacemos todo de una en un bucle para cad
     $puntos[$i] = puntuarJugadores($tiradas[$i]); //calculamos sus puntos
 }
 
+//----------- 2- GENERAR BANCA, DADOS Y PUNTUACIONES ------------
+
 //Ahora, aparte, metemos y simulamos la tirada de la banca
 $nombres[4] = "BANCA";
 $tiradas[4] = tirar($_POST['numdados']);
 $puntos[4] = puntuarBanca($tiradas[4]); //Usa su propia función
 
+//------------------ 3- GENERAMOS LOS GANADORES -------------------
 
 // Una vez calculados los puntos, sacamos el/los ganadores
 $ganadores = array_keys($puntos, max($puntos)); //Dentro de los puntos, del máximo, me quedo con
+
+
+//----------- 4- GENERAR EL FICHERO APUESTAS.TXT ------------
 
 // Fichero ordenado de mayor a menor
 $orden = $puntos; //Clono el array en $orden
@@ -45,6 +56,9 @@ file_put_contents('apuestas.txt', $texto); //Metemos el parrafito entero
 //NO HAGO APPEND porque en el enunciado no se acumulan los datos de una partida a otra
 
 ?>
+
+<!------------- 5- GENERAR HTML PARA LA VISUALIZACIÓN DE LAS TIRADAS -------------->
+
 
 <!--Ahora el html que generará el programa con la visualización de las tiradas -->
 
